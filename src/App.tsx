@@ -14,21 +14,23 @@ import img3 from '../assets/images/工作區域 4.webp?url';
 interface Slide {
   id: number;
   image: string;
+  url: string;
 }
 
 const Carousel: React.FC = () => {
   const DESIGN_WIDTH = 1200;
 
   const slides: Slide[] = [
-    { id: 1, image: img1 },
-    { id: 2, image: img2 },
-    { id: 3, image: img3 },
+    { id: 1, image: img1, url: "https://www.skinmax.hk/xerf-雙頻電波拉皮" },
+    { id: 2, image: img2, url: "https://www.skinmax.hk/副本-xerf-雙頻電波拉皮-1" },
+    { id: 3, image: img3, url: "https://www.skinmax.hk/relfydess珍珠小黑盒" },
   ];
 
   const [index, setIndex] = useState<number>(1);
   const [scaleRatio, setScaleRatio] = useState<number>(1);
   const [isPaused, setIsPaused] = useState<boolean>(false);
   const wrapperRef = useRef<HTMLDivElement | null>(null);
+  const didDragRef = useRef<boolean>(false);
 
   useEffect(() => {
     const handleResize = () => {
@@ -67,6 +69,13 @@ const Carousel: React.FC = () => {
   ): void => {
     const offset = info.offset.x;
     const velocity = info.velocity.x;
+
+    if (Math.abs(offset) > 5) {
+      didDragRef.current = true;
+      setTimeout(() => {
+        didDragRef.current = false;
+      }, 100);
+    }
 
     // Minimum distance of 15px to avoid triggering during basic tap/click
     if (Math.abs(offset) > 15) {
@@ -178,10 +187,12 @@ const Carousel: React.FC = () => {
 
         .slide-card {
           position: absolute;
+          display: block;
           width: 405px;
           height: 465px;
           overflow: hidden;
-          cursor: grab;
+          cursor: pointer;
+          text-decoration: none;
           background: white;
           touch-action: pan-y;
           user-select: none;
@@ -261,14 +272,31 @@ const Carousel: React.FC = () => {
               }
  
               return (
-                <motion.div
+                <motion.a
                   key={slide.id}
                   id={`slide-card-${slide.id}`}
+                  href={slide.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  draggable={false}
                   className="slide-card"
                   drag="x"
                   dragConstraints={{ left: 0, right: 0 }}
+                  onPointerDown={() => {
+                    didDragRef.current = false;
+                  }}
+                  onDrag={(_event, info) => {
+                    if (Math.abs(info.offset.x) > 5) {
+                      didDragRef.current = true;
+                    }
+                  }}
                   onDragEnd={handleDragEnd}
-                  onClick={() => setIndex(i)}
+                  onClick={(e) => {
+                    if (didDragRef.current) {
+                      e.preventDefault();
+                      didDragRef.current = false;
+                    }
+                  }}
                   animate={{
                     x,
                     scale,
@@ -286,7 +314,7 @@ const Carousel: React.FC = () => {
                     alt={`療程圖片 ${slide.id}`}
                     className="slide-image"
                   />
-                </motion.div>
+                </motion.a>
               );
             })}
           </div>
