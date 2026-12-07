@@ -7,7 +7,8 @@ import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import type { PanInfo } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import img1 from '../assets/images/工作區域 2.webp?url';
+import img1 from '../assets/images/工作區域 1.webp?url';
+import bannerImg from '../assets/images/工作區域 2.webp?url';
 import img2 from '../assets/images/工作區域 3.webp?url';
 import img3 from '../assets/images/工作區域 4.webp?url';
 
@@ -21,7 +22,7 @@ const Carousel: React.FC = () => {
   const DESIGN_WIDTH = 1200;
 
   const slides: Slide[] = [
-    { id: 1, image: img1, url: "https://www.skinmax.hk/xerf-雙頻電波拉皮" },
+    { id: 1, image: img1, url: "https://www.skinmax.hk/skinvive昇光針" },
     { id: 2, image: img2, url: "https://www.skinmax.hk/副本-xerf-雙頻電波拉皮-1" },
     { id: 3, image: img3, url: "https://www.skinmax.hk/relfydess珍珠小黑盒" },
   ];
@@ -116,7 +117,7 @@ const Carousel: React.FC = () => {
           align-items: center;
           justify-content: center;
           gap: 16px;
-          margin-bottom: 24px;
+          margin-bottom: 16px;
           width: 100%;
           padding: 0 16px;
         }
@@ -130,25 +131,55 @@ const Carousel: React.FC = () => {
           margin: 0;
         }
 
+        .hero-banner-wrapper {
+          width: 90%;
+          margin: 0 auto 24px;
+          display: flex;
+          justify-content: center;
+        }
+
+        .hero-banner-link {
+          display: block;
+          width: 100%;
+          cursor: pointer;
+          text-decoration: none;
+        }
+
+        .hero-banner-image {
+          width: 100%;
+          height: auto;
+          display: block;
+          user-select: none;
+          -webkit-user-drag: none;
+        }
+
         @media (min-width: 480px) {
           .carousel-header {
             gap: 24px;
-            margin-bottom: 32px;
+            margin-bottom: 20px;
           }
           .carousel-title {
             font-size: 24px;
             letter-spacing: 5px;
+          }
+          .hero-banner-wrapper {
+            width: 84%;
+            margin-bottom: 32px;
           }
         }
 
         @media (min-width: 768px) {
           .carousel-header {
             gap: 30px;
-            margin-bottom: 40px;
+            margin-bottom: 24px;
           }
           .carousel-title {
             font-size: 28px;
             letter-spacing: 6px;
+          }
+          .hero-banner-wrapper {
+            width: 80%;
+            margin-bottom: 40px;
           }
         }
 
@@ -219,6 +250,22 @@ const Carousel: React.FC = () => {
         <button className="arrow-btn" onClick={nextSlide} aria-label="下一張">
           <ChevronRight size={24} strokeWidth={3.5} />
         </button>
+      </div>
+
+      <div className="hero-banner-wrapper">
+        <a
+          href="https://www.skinmax.hk/xerf-雙頻電波拉皮"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hero-banner-link"
+        >
+          <img
+            src={bannerImg}
+            alt="XERF × SKINMAX 最新熱門療程"
+            className="hero-banner-image"
+            draggable={false}
+          />
+        </a>
       </div>
  
       <div
